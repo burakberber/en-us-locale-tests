@@ -1,0 +1,12 @@
+id;operation;input;expected;reason
+a1;amount;1,234.56;1234.56;Grouping and decimal separators
+a2;amount;-0.05;-0.05;Negative cents
+a3;amount;1,234;1234.00;Whole dollars with grouping
+a4;amount;12,34.56;ERROR;Malformed grouping
+d1;date;04/03/2026;2026-04-03;Month comes before day
+d2;date;02/29/2024;2024-02-29;Leap day
+d3;date;02/29/2025;ERROR;Invalid leap day
+d4;date;13/01/2026;ERROR;Invalid month
+s1;search;ILLINOIS;illinois;English uppercase I
+s2;search;SAN JOSÉ;san josé;Accents survive lowercasing
+s3;search;Café;café;Decomposed accent matches composed text
